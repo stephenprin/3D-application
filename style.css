@@ -1,3 +1,10 @@
+:root {
+    --primary-color: #f33f3f;
+    --text-dark: #333;
+    --text-light: #585858;
+    --bg-gradient: linear-gradient(to right, #f1f1f1, #d1d1d1);
+    --card-bg: #fff;
+}
 *{
     padding: 0;
     margin: 0;
@@ -10,9 +17,11 @@ body{
     align-items: center;
     justify-content: center;
     perspective: 1000px;
+    background: var(--bg-gradient);
 }
 .wrapper{
-    width: 50%;
+    width: 100%;
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -24,6 +33,7 @@ body{
     border-radius: 20px;
     padding: 0 3rem;
     box-shadow: 0 20px 20px rgba(0, 0, 0, 0.2), 0 0 30px rgba(0, 0, 0, 0.2);
+    background-color: var(--card-bg);
 }
 .sneaker{
     min-height: 35vh;
@@ -51,17 +61,19 @@ body{
 }
 
 .info h1{
-    font-size: 2.5rem;
-    padding: 0 2.5rem;
+    font-size: 3rem;
+    padding: 0 2rem;
     transition: all 0.5s ease-out;
-
+    color: var(--text-dark);
+    letter-spacing: 1px;
 }
 .info h4{
-    font-size: 1.2rem;
-    padding: 2rem 2.5rem 1.5rem;
+    font-size: 1rem;
+    padding: 1.5rem 2rem;
     font-weight: 400;
-    color: #585858;
+    color: var(--text-light);
     transition: all 0.5s ease-out;
+    line-height: 1.5;
 }
 .sizes{
     display: flex;
@@ -70,21 +82,22 @@ body{
 
 }
 .sizes button{
-    padding: 0.6rem 2.2rem;
+    padding: 0.6rem 2rem;
     border: none;
-    background: none;
+    background: #f7f7f7;
     border-radius: 10px;
-    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
-    background-color:;
-    color: #585858;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    color: var(--text-light);
     font-weight: bold;
     font-size: 0.9rem;
     cursor: pointer;
-
-
+    transition: all 0.3s ease;
+}
+.sizes button:hover {
+    background: #ebebeb;
 }
 button.active{
-    background: #585858;
+    background: var(--text-light);
     color: white;
 }
 .purchase{
@@ -93,11 +106,15 @@ button.active{
 .purchase button{
     padding: 1rem 0;
     width: 100%;
-    background: rgba(245, 34, 34,0.8);
+    background: var(--primary-color);
     font-weight: bolder;
-    border-radius: 20px;
+    border-radius: 30px;
     border: none;
     cursor: pointer;
     color: white;
     transition: all 0.5s ease-out;
+    box-shadow: 0 10px 20px rgba(245, 34, 34, 0.3);
+}
+.purchase button:hover {
+    filter: brightness(1.1);
 }
